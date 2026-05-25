@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista 1 Exercício 1</title>
+</head>
+<body>
+    <h1>Reajuste de salario</h1>
+    <form action="/resultado" method="post">
+        <label for="salario">Digite o salario para o reajuste:</label> <br>
+        <input type="text" name="salario" id="salario" value="<%= valores.salario %>"> <br>
+        <button type="submit">reajuste</button>
+    </form>
+
+
+    <% 
+    
+        if(resultado){
+            // - chegou dados do servidor
+        %>
+            <h2>Novo Salario: <%= resultado.aumento %>    </h2>
+             <h2>Salario antigo: <%= resultado.salario %>    </h2>
+             <h2>Quanto aumentou: <%= resultado.aumentou %>    </h2>
+             <h2>Porcentagem: <%= resultado.porcentagem %>   % </h2> 
+        <%
+        }else{
+            // - não chegou dados do servidor
+        %>
+            <h2>Não temos dados retornando do servidor</h2>
+            <%
+        }
+    
+    %>
+
+
+
+</body>
+</html>
